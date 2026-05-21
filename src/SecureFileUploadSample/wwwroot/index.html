@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>檔案參照流程</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">附件與業務資料</p>
+        <h1>檔案參照流程</h1>
+      </div>
+      <div class="status-pill" id="uploadStatus">待命</div>
+    </header>
+
+    <section class="workspace" aria-label="檔案參照工作區">
+      <form class="upload-panel" id="uploadForm">
+        <label class="drop-zone" id="dropZone">
+          <input id="fileInput" name="file" type="file">
+          <span class="drop-title" id="fileName">選擇檔案</span>
+          <span class="drop-meta" id="fileMeta">共用上傳入口</span>
+        </label>
+
+        <div class="button-row">
+          <button class="primary-button" type="submit">上傳</button>
+          <button class="secondary-button" id="clearButton" type="button">清除</button>
+        </div>
+
+        <div class="meter" aria-hidden="true">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+      </form>
+
+      <section class="result-panel" aria-label="上傳結果">
+        <div class="panel-title">上傳結果</div>
+        <dl class="result-grid">
+          <div>
+            <dt>FileId</dt>
+            <dd id="resultId">-</dd>
+          </div>
+          <div>
+            <dt>原始檔名</dt>
+            <dd id="resultOriginal">-</dd>
+          </div>
+          <div>
+            <dt>儲存檔名</dt>
+            <dd id="resultStored">-</dd>
+          </div>
+          <div>
+            <dt>副檔名</dt>
+            <dd id="resultExtension">-</dd>
+          </div>
+          <div>
+            <dt>大小</dt>
+            <dd id="resultLength">-</dd>
+          </div>
+          <div>
+            <dt>Content-Type</dt>
+            <dd id="resultContentType">-</dd>
+          </div>
+          <div>
+            <dt>Hash</dt>
+            <dd id="resultHash">-</dd>
+          </div>
+          <div>
+            <dt>狀態</dt>
+            <dd id="resultStatus">-</dd>
+          </div>
+          <div>
+            <dt>下載次數</dt>
+            <dd id="resultDownloadCount">-</dd>
+          </div>
+        </dl>
+      </section>
+
+      <form class="report-panel" id="recordForm">
+        <div class="panel-title">業務資料</div>
+        <div class="field-grid">
+          <label>
+            <span>標題</span>
+            <input id="recordTitle" name="title" type="text" maxlength="120" required>
+          </label>
+          <label>
+            <span>說明</span>
+            <textarea id="recordDescription" name="description" rows="4" maxlength="1000"></textarea>
+          </label>
+          <label>
+            <span>文件 FileId</span>
+            <input id="documentFileIds" name="documentFileIds" type="text">
+          </label>
+          <label>
+            <span>圖片 FileId</span>
+            <input id="imageFileIds" name="imageFileIds" type="text">
+          </label>
+        </div>
+        <div class="button-row single">
+          <button class="primary-button" id="submitRecordButton" type="submit">建立資料</button>
+        </div>
+      </form>
+
+      <section class="report-result-panel" aria-label="業務資料結果">
+        <div class="panel-title">業務資料結果</div>
+        <dl class="result-grid">
+          <div>
+            <dt>RecordId</dt>
+            <dd id="recordResultId">-</dd>
+          </div>
+          <div>
+            <dt>標題</dt>
+            <dd id="recordResultTitle">-</dd>
+          </div>
+          <div>
+            <dt>文件</dt>
+            <dd id="recordResultDocuments">-</dd>
+          </div>
+          <div>
+            <dt>圖片</dt>
+            <dd id="recordResultImages">-</dd>
+          </div>
+        </dl>
+        <div class="button-row action-row">
+          <button class="secondary-button" id="viewButton" type="button" disabled>瀏覽檔案</button>
+          <button class="secondary-button" id="downloadButton" type="button" disabled>下載檔案</button>
+        </div>
+      </section>
+
+      <section class="error-panel" id="errorPanel" aria-label="錯誤訊息" hidden>
+        <div class="panel-title">錯誤訊息</div>
+        <ul id="errorList"></ul>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

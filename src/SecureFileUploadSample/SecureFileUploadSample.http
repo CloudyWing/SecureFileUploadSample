@@ -1,0 +1,31 @@
+@SecureFileUploadSample_HostAddress = http://localhost:5037
+
+POST {{SecureFileUploadSample_HostAddress}}/api/uploads
+Content-Type: multipart/form-data; boundary=upload-boundary
+
+--upload-boundary
+Content-Disposition: form-data; name="file"; filename="sample.txt"
+Content-Type: text/plain
+
+hello
+--upload-boundary--
+
+###
+
+POST {{SecureFileUploadSample_HostAddress}}/api/business-records
+Content-Type: application/json
+
+{
+  "title": "附件資料異動",
+  "description": "業務資料只引用檔案 ID。",
+  "documentFileIds": [
+    "replace-with-upload-id"
+  ],
+  "imageFileIds": []
+}
+
+###
+
+GET {{SecureFileUploadSample_HostAddress}}/api/business-records/replace-with-record-id/files/replace-with-upload-id/download
+
+###

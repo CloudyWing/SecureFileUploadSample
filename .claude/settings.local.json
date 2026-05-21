@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell([Console]::OutputEncoding = [System.Text.Encoding]::UTF8; dotnet test .\\\\SecureFileUploadSample.slnx --nologo 2>&1 | Select-Object -Last 30)"
+    ]
+  }
+}
